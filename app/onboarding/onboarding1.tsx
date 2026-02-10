@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { Image, SafeAreaView, Text, TouchableOpacity, View } from "react-native";
 
 export default function OnboardingScreen() {
@@ -28,8 +29,8 @@ export default function OnboardingScreen() {
       <View className="items-center pb-8">
         
         {/* Botão */}
-        <TouchableOpacity className="w-14 h-14 rounded-full bg-blue-900 items-center justify-center mb-4">
-          <Text className="text-white text-xl">{">"}</Text>
+        <TouchableOpacity className="w-14 h-14 rounded-full bg-blue-900 items-center justify-center mb-4" 
+        onPress={() => router.replace("/onboarding/onboarding2")} >
         </TouchableOpacity>
 
         {/* Paginação */}
