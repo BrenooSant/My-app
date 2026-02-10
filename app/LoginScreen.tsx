@@ -1,56 +1,123 @@
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { Text, TouchableOpacity, View } from "react-native";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function LoginScreen() {
   return (
-    <SafeAreaView
-    className="flex-1 bg-[#f2f2f2]"
-    edges={["top"]}
-    >
-      <View className="flex-1 pt-8">
+    <SafeAreaView className="flex-1 bg-[#f2f2f2]" edges={["top"]}>
+      <View className="flex-1 px-6 pt-6 pb-8">
 
-        {/* Ilustração */}
-        <View className="flex-1 px-8 items-center justify-center">
+        {/* Logo */}
+        <View className="mt-16 flex-row items-center justify-center gap-2">
+          <Ionicons name="logo-octocat" size={32} color="#1e40ff" />
+          <Text
+            className="text-[22px] text-[#111]"
+            style={{ fontFamily: "Poppins_700Bold" }}
+          >
+            Brand
+          </Text>
         </View>
 
-        {/* CARD + FOOTER (container único) */}
-        <View className="w-full rounded-t-[44px] bg-[#f7f7f7] px-8 pt-14 pb-12"
-        style={{
-        shadowColor: "#000",
-        shadowOffset: { width: 0, height: -4 },
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
-        elevation: 10,
-      }}>
+        {/* Header */}
+        <View className="mt-16 items-center">
+          <Text
+            className="text-[26px] text-[#212121]"
+            style={{ fontFamily: "Poppins_600SemiBold" }}
+          >
+            Seja bem-vindo
+          </Text>
+          <Text
+            className="mt-1 text-[16px] text-[#888]"
+            style={{ fontFamily: "Poppins_400Regular" }}
+          >
+            Entre ou crie sua conta
+          </Text>
+        </View>
 
-          {/* Texto */}
-          <Text className="font-poppinsBold text-center text-2xl font-bold text-[#0f0f0f]">
-            Tá marcado
+        {/* Form */}
+        <View className="mt-12">
+          {/* Email */}
+          <Text
+            className="mb-2 text-[14px] text-[#212121]"
+            style={{ fontFamily: "Poppins_500Medium" }}
+          >
+            Email
           </Text>
 
-          <Text className="font-poppinsExtraLight mt-4 text-center text-[16px] leading-8 text-[#3e3e3e]">
-            Sem confusão, sem desencontro. Só jogar.
-          </Text>
-
-          {/* Footer */}
-          <View className="mt-12 items-center">
-            <TouchableOpacity
-              className="mb-8 h-16 w-16 items-center justify-center rounded-full bg-[#003D80]"
-              onPress={() => router.replace("./LoginScreen")}
-            >
-            </TouchableOpacity>
-
-            {/* Paginação */}
-            <View className="flex-row items-center gap-3">
-              <View className="h-4 w-4 rounded-full border border-[#003D80] bg-transparent" />
-
-              <View className="h-4 w-4 rounded-full border border-[#003D80] bg-transparent" />
-              <View className="h-4 w-4 rounded-full bg-[#003D80]" />
-
-            </View>
+          <View className="flex-row items-center rounded-xl bg-[#e9e9e9] px-4 py-3">
+            <TextInput
+              placeholder="Digite seu email"
+              placeholderTextColor="#b0b0b0"
+              className="flex-1 text-[15px] text-[#3f3f3f]"
+              style={{ fontFamily: "Poppins_400Regular" }}
+            />
+            <Ionicons name="mail-outline" size={20} color="#9b9b9b" />
           </View>
 
+          {/* Senha */}
+          <Text
+            className="mb-2 mt-6 text-[14px] text-[#212121]"
+            style={{ fontFamily: "Poppins_500Medium" }}
+          >
+            Senha
+          </Text>
+
+          <View className="flex-row items-center rounded-xl bg-[#e9e9e9] px-4 py-3">
+            <TextInput
+              placeholder="Digite sua senha"
+              secureTextEntry
+              placeholderTextColor="#b0b0b0"
+              className="flex-1 text-[15px] text-[#3f3f3f]"
+              style={{ fontFamily: "Poppins_400Regular" }}
+            />
+            <Ionicons
+              name="lock-closed-outline"
+              size={20}
+              color="#9b9b9b"
+            />
+          </View>
+
+          {/* Forgot */}
+          <TouchableOpacity className="mt-3 self-end">
+            <Text
+              className="text-[13px] text-[#08226d]"
+              style={{ fontFamily: "Poppins_500Medium" }}
+            >
+              Esqueceu sua senha?
+            </Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Footer */}
+        <View className="mt-auto items-center">
+          <TouchableOpacity className="w-full rounded-xl bg-[#223b89] py-4">
+            <Text
+              className="text-center text-[18px] text-white"
+              style={{ fontFamily: "Poppins_700Bold" }}
+            >
+              Entrar
+            </Text>
+          </TouchableOpacity>
+
+          <View className="mt-6 flex-row items-center gap-2">
+            <Text
+              className="text-[14px] text-[#1b1b1b]"
+              style={{ fontFamily: "Poppins_400Regular" }}
+            >
+              Não possui conta?
+            </Text>
+
+            <TouchableOpacity>
+              <Text
+                className="text-[14px] text-[#082d6f]"
+                style={{ fontFamily: "Poppins_600SemiBold" }}
+                onPress={() => router.push("/Register")}
+              >
+                Crie já
+              </Text>
+            </TouchableOpacity>
+          </View>
         </View>
 
       </View>
