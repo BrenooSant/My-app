@@ -7,9 +7,10 @@ import {
 } from "@expo-google-fonts/poppins";
 import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { useFonts } from "expo-font";
-import { Stack, router } from "expo-router";
+import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
+import { ActivityIndicator, View } from "react-native";
 import { AuthProvider, useAuth } from "../contexts/Authcontext";
 import "../global.css";
 
@@ -42,23 +43,22 @@ function RootLayoutNav() {
   const colorScheme = useColorScheme();
   const { user, loading } = useAuth();
 
-  useEffect(() => {
-    if (loading) return;
-
-    if (!user) {
-      router.replace("/LoginScreen");
-      return;
-    }
-
-    router.replace("/(tabs)");
-  }, [user, loading]);
+  if (loading) {
+  return (
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <ActivityIndicator size="large" />
+    </View>
+  );
+}
 
   return (
     <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="LoginScreen" />
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="modal" options={{ presentation: "modal" }} />
+        {user ? (
+          <Stack.Screen name="(tabs)" />
+        ) : (
+          <Stack.Screen name="LoginScreen" />
+        )}
       </Stack>
     </ThemeProvider>
   );

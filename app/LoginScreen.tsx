@@ -13,16 +13,19 @@ export default function LoginScreen() {
   const [error, setError] = useState<string | null>(null);
 
   async function handleLogin() {
-    try {
-      setLoading(true);
-      setError(null);
-      await signIn(email, password);
-    } catch (err: any) {
-      setError(err.message ?? "Erro ao entrar");
-    } finally {
-      setLoading(false);
-    }
+  console.log("LOGIN CLICADO");
+
+  try {
+    setLoading(true);
+    setError(null);
+    await signIn(email, password);
+  } catch (err: any) {
+    console.log("ERRO LOGIN:", err);
+    setError(err.message ?? "Erro ao entrar");
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <SafeAreaView className="flex-1 bg-[#f2f2f2]" edges={["top"]}>

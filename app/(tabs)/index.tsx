@@ -8,15 +8,26 @@ export default function TabOneScreen() {
   const { signOut } = useAuth();
   const [loading, setLoading] = useState(false);
 
-  async function deleteAccount() {
-    const { error } = await supabase.functions.invoke("delete-account", {
-      method: "POST",
-    });
+  
+ async function deleteAccount() {
+  const { data: { session } } = await supabase.auth.getSession();
 
-    if (error) {
-      throw new Error(error.message || "Não foi possível excluir sua conta.");
-    }
+  if (!session) {
+    throw new Error("Usuário não autenticado.");
   }
+
+  const { data, error } = await supabase.functions.invoke("delete-account", {
+    headers: {
+      Authorization: `Bearer ${session.access_token}`,
+    },
+  });
+
+  if (error) throw error;
+
+  if (!data?.success) {
+    throw new Error("Falha ao excluir conta.");
+  }
+}
 
   async function handleDeleteAccount() {
     Alert.alert(
