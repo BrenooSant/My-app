@@ -8,6 +8,16 @@ export default function TabOneScreen() {
   const { signOut } = useAuth();
   const [loading, setLoading] = useState(false);
 
+  async function deleteAccount() {
+    const { error } = await supabase.functions.invoke("delete-account", {
+      method: "POST",
+    });
+
+    if (error) {
+      throw new Error(error.message || "Não foi possível excluir sua conta.");
+    }
+  }
+
   async function handleDeleteAccount() {
     Alert.alert(
       "Excluir conta",
@@ -20,44 +30,10 @@ export default function TabOneScreen() {
           onPress: async () => {
             try {
               setLoading(true);
-
-              // 🔄 1. Força refresh do token
-              const { data: refreshData, error: refreshError } =
-                await supabase.auth.refreshSession();
-
-              if (refreshError || !refreshData.session) {
-                throw new Error("Falha ao atualizar sessão");
-              }
-
-              const accessToken = refreshData.session.access_token;
-
-              console.log("[DELETE ACCOUNT] fresh token:", accessToken);
-
-              // 🔥 2. Chama a Edge Function
-              const res = await fetch(
-              `${process.env.EXPO_PUBLIC_SUPABASE_URL}/functions/v1/delete-account`,
-              {
-                method: "POST",
-                headers: {
-                  Authorization: `Bearer ${accessToken}`,
-                  apikey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!, // ✅ ANON
-                  "Content-Type": "application/json",
-                },
-              }
-              );
-
-              const text = await res.text();
-              console.log("[DELETE ACCOUNT] response:", res.status, text);
-
-              if (!res.ok) {
-                throw new Error(text);
-              }
-
-              // 🚪 3. Logout após exclusão
+              await deleteAccount();
               await signOut();
-              router.replace("../LoginScreen");
+              router.replace("/LoginScreen");
             } catch (err: any) {
-              console.error(err);
               Alert.alert(
                 "Erro",
                 err.message || "Não foi possível excluir sua conta."
