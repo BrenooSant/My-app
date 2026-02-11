@@ -1,5 +1,6 @@
 import { useAuth } from "@/contexts/Authcontext";
 import { supabase } from "@/lib/supabase";
+import { router } from "expo-router";
 import { useState } from "react";
 import { Alert, Button, Text, View } from "react-native";
 
@@ -20,21 +21,29 @@ export default function TabOneScreen() {
             try {
               setLoading(true);
 
-              const session = await supabase.auth.getSession();
-              const accessToken = session.data.session?.access_token;
+              // 🔄 1. Força refresh do token
+              const { data: refreshData, error: refreshError } =
+                await supabase.auth.refreshSession();
 
-              if (!accessToken) {
-                throw new Error("Sessão inválida");
+              if (refreshError || !refreshData.session) {
+                throw new Error("Falha ao atualizar sessão");
               }
 
+              const accessToken = refreshData.session.access_token;
+
+              console.log("[DELETE ACCOUNT] fresh token:", accessToken);
+
+              // 🔥 2. Chama a Edge Function
               const res = await fetch(
-                `${process.env.EXPO_PUBLIC_SUPABASE_URL}/functions/v1/delete-account`,
-                {
-                  method: "POST",
-                  headers: {
-                    Authorization: `Bearer ${accessToken}`,
-                  },
-                }
+              `${process.env.EXPO_PUBLIC_SUPABASE_URL}/functions/v1/delete-account`,
+              {
+                method: "POST",
+                headers: {
+                  Authorization: `Bearer ${accessToken}`,
+                  apikey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!, // ✅ ANON
+                  "Content-Type": "application/json",
+                },
+              }
               );
 
               const text = await res.text();
@@ -44,9 +53,15 @@ export default function TabOneScreen() {
                 throw new Error(text);
               }
 
+              // 🚪 3. Logout após exclusão
               await signOut();
-            } catch (err) {
-              Alert.alert("Erro", "Não foi possível excluir sua conta.");
+              router.replace("../LoginScreen");
+            } catch (err: any) {
+              console.error(err);
+              Alert.alert(
+                "Erro",
+                err.message || "Não foi possível excluir sua conta."
+              );
             } finally {
               setLoading(false);
             }
