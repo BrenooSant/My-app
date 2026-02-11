@@ -13,14 +13,15 @@ export default function LoginScreen() {
   const [error, setError] = useState<string | null>(null);
 
   async function handleLogin() {
-  console.log("LOGIN CLICADO");
-
   try {
     setLoading(true);
     setError(null);
+
     await signIn(email, password);
+
+    router.replace("./home"); // ou sua home
+
   } catch (err: any) {
-    console.log("ERRO LOGIN:", err);
     setError(err.message ?? "Erro ao entrar");
   } finally {
     setLoading(false);

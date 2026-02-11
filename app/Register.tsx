@@ -51,6 +51,7 @@ export default function RegisterScreen() {
             id: data.user.id,
             full_name: fullName,
             phone,
+            email
         });
 
         if (profileError) {

@@ -1,45 +1,61 @@
-import FontAwesome from "@expo/vector-icons/FontAwesome";
 import { Tabs } from "expo-router";
-
-import { useColorScheme } from "@/components/useColorScheme";
-import Colors from "@/constants/Colors";
-
-function TabBarIcon({
-  name,
-  color,
-}: {
-  name: React.ComponentProps<typeof FontAwesome>["name"];
-  color: string;
-}) {
-  return <FontAwesome size={24} color={color} />;
-}
+import { CalendarDays, Home, User } from "lucide-react-native";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: Colors[colorScheme ?? "light"].tint,
+
+        // 🔵 cor ativa azul
+        tabBarActiveTintColor: "#ffffff",
+        tabBarInactiveTintColor: "#ffffff",
+
+        // 🎨 estilo da barra
+        tabBarStyle: {
+          backgroundColor: "#003366",
+          borderTopWidth: 0,
+          elevation: 10,
+
+          // 🔥 arredondamento
+          position: "absolute",
+          marginHorizontal: 20,
+          marginBottom: 20,
+          borderRadius: 40,
+          height: 70,
+        },
+
+        tabBarItemStyle: {
+          paddingVertical: 8,
+        },
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="home"
         options={{
-          title: "Início",
-          tabBarIcon: ({ color }) => (
-            <TabBarIcon name="home" color={color} />
+          title: "Home",
+          tabBarIcon: ({ color, size }) => (
+            <Home size={size} color={color} strokeWidth={2} />
           ),
         }}
       />
 
       <Tabs.Screen
-        name="profile"
+        name="agendamento"
+        options={{
+          title: "Agenda",
+          tabBarIcon: ({ color, size }) => (
+            <CalendarDays size={size} color={color} strokeWidth={2} />
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="perfil"
         options={{
           title: "Perfil",
-          tabBarIcon: ({ color }) => (
-            <TabBarIcon name="user" color={color} />
+          tabBarIcon: ({ color, size }) => (
+            <User size={size} color={color} strokeWidth={2} />
           ),
         }}
       />
