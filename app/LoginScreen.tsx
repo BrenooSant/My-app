@@ -1,9 +1,31 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
+import { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useAuth } from "../contexts/Authcontext";
 
 export default function LoginScreen() {
+  
+  const { signIn } = useAuth();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  async function handleLogin() {
+  try {
+    setLoading(true);
+    setError(null);
+
+    await signIn(email, password);
+
+    router.replace("/(tabs)");
+  } catch (err: any) {
+    setError(err.message ?? "Erro ao entrar");
+  } finally {
+    setLoading(false);
+  }
+}
   return (
     <SafeAreaView className="flex-1 bg-[#f2f2f2]" edges={["top"]}>
       <View className="flex-1 px-6 pt-6 pb-8">
@@ -91,13 +113,14 @@ export default function LoginScreen() {
 
         {/* Footer */}
         <View className="mt-auto items-center">
-          <TouchableOpacity className="w-full rounded-xl bg-[#223b89] py-4">
-            <Text
-              className="text-center text-[18px] text-white"
-              style={{ fontFamily: "Poppins_700Bold" }}
-            >
-              Entrar
-            </Text>
+          <TouchableOpacity
+          onPress={handleLogin}
+          disabled={loading}
+          className="w-full rounded-xl bg-[#223b89] py-4"
+          >
+          <Text className="text-center text-[18px] text-white">
+            {loading ? "Entrando..." : "Entrar"}
+          </Text>
           </TouchableOpacity>
 
           <View className="mt-6 flex-row items-center gap-2">
