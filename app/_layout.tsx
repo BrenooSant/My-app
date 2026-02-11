@@ -1,11 +1,9 @@
-import { useColorScheme } from "@/components/useColorScheme";
 import {
   Poppins_400Regular,
   Poppins_500Medium,
   Poppins_600SemiBold,
   Poppins_700Bold,
 } from "@expo-google-fonts/poppins";
-import { DarkTheme, DefaultTheme, ThemeProvider } from "@react-navigation/native";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -40,7 +38,6 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
   const { user, loading } = useAuth();
 
   if (loading) {
@@ -52,7 +49,6 @@ function RootLayoutNav() {
 }
 
   return (
-    <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
       <Stack screenOptions={{ headerShown: false }}>
         {user ? (
           <Stack.Screen name="(tabs)" />
@@ -60,6 +56,5 @@ function RootLayoutNav() {
           <Stack.Screen name="LoginScreen" />
         )}
       </Stack>
-    </ThemeProvider>
   );
 }

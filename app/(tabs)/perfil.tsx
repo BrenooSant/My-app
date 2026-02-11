@@ -20,96 +20,120 @@ export default function Perfil() {
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
 
+  // 🔥 Estados originais (para cancelar edição)
+  const [originalName, setOriginalName] = useState("");
+  const [originalEmail, setOriginalEmail] = useState("");
+  const [originalPhone, setOriginalPhone] = useState("");
+
   const [userId, setUserId] = useState<string | null>(null);
 
+  /* ===============================
+     🔐 Verifica sessão
+  =============================== */
   useEffect(() => {
-  async function checkSession() {
-    const { data: { session } } = await supabase.auth.getSession();
+    async function checkSession() {
+      const { data: { session } } = await supabase.auth.getSession();
 
-    if (!session) {
-      router.replace("/LoginScreen");
-      return;
+      if (!session) {
+        router.replace("/LoginScreen");
+      }
     }
-  }
 
-  checkSession();
-}, []);
-  // 🔥 Carregar dados do usuário
+    checkSession();
+  }, []);
+
+  /* ===============================
+     👤 Carregar perfil
+  =============================== */
   useEffect(() => {
-  async function loadProfile() {
-    try {
-      const { data: session } = await supabase.auth.getSession();
-      console.log("SESSION:", session);
+    async function loadProfile() {
+      try {
+        const { data: { user } } = await supabase.auth.getUser();
 
-      const { data: authData } = await supabase.auth.getUser();
-      console.log("USER:", authData);
+        if (!user) {
+          setLoading(false);
+          return;
+        }
 
-      if (!authData.user) {
-        setLoading(false); // 🔥 IMPORTANTE
-        return;
+        setUserId(user.id);
+        setEmail(user.email ?? "");
+
+        const { data: profile, error } = await supabase
+          .from("profiles")
+          .select("full_name, phone")
+          .eq("id", user.id)
+          .single();
+
+        if (error) {
+          console.log("Erro profile:", error);
+        }
+
+        if (profile) {
+          const loadedName = profile.full_name ?? "";
+          const loadedPhone = profile.phone ?? "";
+
+          setName(loadedName);
+          setPhone(loadedPhone);
+
+          // 🔥 salvar valores originais
+          setOriginalName(loadedName);
+          setOriginalPhone(loadedPhone);
+          setOriginalEmail(user.email ?? "");
+        }
+      } catch (err) {
+        console.log("Erro ao carregar perfil:", err);
+      } finally {
+        setLoading(false);
       }
-      
-      setUserId(authData.user.id);
-      setEmail(authData.user.email ?? "");
-
-      const { data: profile, error } = await supabase
-      .from("profiles")
-      .select("full_name, phone, email")
-      .eq("id", authData.user.id)
-      .single();
-
-      console.log("AUTH ID:", authData.user.id);
-      console.log("PROFILE:", profile);
-      console.log("ERROR:", error);
-
-      if (!error && profile) {
-        setName(profile.full_name ?? "");
-        setPhone(profile.phone ?? "");
-        setEmail(profile.email ?? authData.user.email ?? "");
-      }
-      console.log("Auth:", authData.user);
-      console.log("Profile:", profile);
-      console.log("Error:", error);
-    } catch (err) {
-      console.log("Erro ao carregar perfil:", err);
-      
-    } finally {
-      setLoading(false); // 🔥 GARANTE que sempre sai do loading
     }
-  }
 
-  loadProfile();
-}, []);
+    loadProfile();
+  }, []);
 
-  // 🔥 Salvar alterações
+  /* ===============================
+     💾 Salvar alterações
+  =============================== */
   async function handleSave() {
     if (!userId) return;
 
     setLoading(true);
 
-    // Atualiza tabela profiles
-    const { error: profileError } = await supabase
+    const { error } = await supabase
       .from("profiles")
       .update({
         full_name: name,
         phone,
-        email,
       })
       .eq("id", userId);
 
-    if (profileError) {
-      console.log(profileError);
+    if (error) {
+      console.log(error);
       setLoading(false);
       return;
     }
 
-    // Atualiza email no auth (se mudou)
-    const { data: authData } = await supabase.auth.getUser();
-    if (authData.user?.email !== email) {
+    // Atualizar email no auth se mudou
+    const { data: { user } } = await supabase.auth.getUser();
+    if (user?.email !== email) {
       await supabase.auth.updateUser({ email });
     }
 
+    // Atualizar originais
+    setOriginalName(name);
+    setOriginalPhone(phone);
+    setOriginalEmail(email);
+
     setLoading(false);
+    setIsEditing(false);
+  }
+
+  /* ===============================
+     ❌ Cancelar edição
+  =============================== */
+  function handleCancel() {
+    setName(originalName);
+    setPhone(originalPhone);
+    setEmail(originalEmail);
     setIsEditing(false);
   }
 
@@ -193,15 +217,27 @@ export default function Perfil() {
           }`}
         />
 
+        {/* Botões */}
         {isEditing && (
-          <TouchableOpacity
-            onPress={handleSave}
-            className="bg-blue-900 py-4 rounded-2xl items-center"
-          >
-            <Text className="text-white font-semibold text-base">
-              Salvar
-            </Text>
-          </TouchableOpacity>
+          <View className="flex-row gap-3">
+            <TouchableOpacity
+              onPress={handleCancel}
+              className="flex-1 bg-gray-300 py-4 rounded-2xl items-center"
+            >
+              <Text className="font-semibold text-base text-gray-700">
+                Cancelar
+              </Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={handleSave}
+              className="flex-1 bg-blue-900 py-4 rounded-2xl items-center"
+            >
+              <Text className="text-white font-semibold text-base">
+                Salvar
+              </Text>
+            </TouchableOpacity>
+          </View>
         )}
       </ScrollView>
     </View>
