@@ -6,42 +6,24 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "../contexts/Authcontext";
 
 export default function LoginScreen() {
-  
   const { signIn } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
   async function handleLogin() {
-  try {
-    setLoading(true);
-    setError(null);
-    console.log(email, password);
-    await signIn(email, password);
-
-  } catch (err: any) {
-    setError(err.message ?? "Erro ao entrar");
-  } finally {
-    setLoading(false);
+    try {
+      setLoading(true);
+      setError(null);
+      await signIn(email, password);
+    } catch (err: any) {
+      setError(err.message ?? "Erro ao entrar");
+    } finally {
+      setLoading(false);
+    }
   }
-  async function handleLogin() {
-  try {
-    console.log("[LOGIN] pressed:", { email, password });
 
-    setLoading(true);
-    setError(null);
-
-    await signIn(email, password);
-
-    console.log("[LOGIN] signIn finished");
-  } catch (err: any) {
-    console.log("[LOGIN] error:", err);
-    setError(err.message ?? "Erro ao entrar");
-  } finally {
-    setLoading(false);
-  }
-}
-}
   return (
     <SafeAreaView className="flex-1 bg-[#f2f2f2]" edges={["top"]}>
       <View className="flex-1 px-6 pt-6 pb-8">
@@ -144,6 +126,15 @@ export default function LoginScreen() {
             {loading ? "Entrando..." : "Entrar"}
           </Text>
           </TouchableOpacity>
+
+          {error ? (
+            <Text
+              className="mt-3 text-center text-[13px] text-red-600"
+              style={{ fontFamily: "Poppins_500Medium" }}
+            >
+              {error}
+            </Text>
+          ) : null}
 
           <View className="mt-6 flex-row items-center gap-2">
             <Text

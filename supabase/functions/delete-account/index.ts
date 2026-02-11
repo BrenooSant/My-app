@@ -38,8 +38,16 @@ serve(async (req) => {
     Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
   );
 
-  const { error: deleteError } =
-    await supabaseAdmin.auth.admin.deleteUser(user.id);
+  const { error: profileDeleteError } = await supabaseAdmin
+    .from("profiles")
+    .delete()
+    .eq("id", user.id);
+
+  if (profileDeleteError) {
+    return new Response(profileDeleteError.message, { status: 400 });
+  }
+
+  const { error: deleteError } = await supabaseAdmin.auth.admin.deleteUser(user.id);
 
   if (deleteError) {
     return new Response(deleteError.message, { status: 400 });
