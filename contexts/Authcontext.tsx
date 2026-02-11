@@ -18,34 +18,53 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 1. Sessão inicial
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setUser(data.session?.user ?? null);
-      setLoading(false);
+  console.log("[AUTH] iniciando getSession");
+
+  supabase.auth.getSession().then(({ data, error }) => {
+    console.log("[AUTH] getSession result:", {
+      hasSession: !!data.session,
+      userId: data.session?.user?.id,
+      error,
     });
 
-    // 2. Escuta mudanças de auth
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session);
-      setUser(session?.user ?? null);
+    setSession(data.session);
+    setUser(data.session?.user ?? null);
+    setLoading(false);
+  });
+
+  const {
+    data: { subscription },
+  } = supabase.auth.onAuthStateChange((event, session) => {
+    console.log("[AUTH] onAuthStateChange:", {
+      event,
+      userId: session?.user?.id,
     });
 
-    return () => subscription.unsubscribe();
-  }, []);
+    setSession(session);
+    setUser(session?.user ?? null);
+  });
+
+  return () => subscription.unsubscribe();
+}, []);
 
   async function signIn(email: string, password: string) {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
+  console.log("[AUTH] signIn called:", { email });
 
-    if (error) {
-      throw error;
-    }
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
+
+  console.log("[AUTH] signIn response:", {
+    hasUser: !!data?.user,
+    hasSession: !!data?.session,
+    error,
+  });
+
+  if (error) {
+    throw error;
   }
+}
 
   async function signOut() {
     await supabase.auth.signOut();

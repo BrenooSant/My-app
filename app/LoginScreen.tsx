@@ -16,15 +16,31 @@ export default function LoginScreen() {
   try {
     setLoading(true);
     setError(null);
-
+    console.log(email, password);
     await signIn(email, password);
 
-    router.replace("/(tabs)");
   } catch (err: any) {
     setError(err.message ?? "Erro ao entrar");
   } finally {
     setLoading(false);
   }
+  async function handleLogin() {
+  try {
+    console.log("[LOGIN] pressed:", { email, password });
+
+    setLoading(true);
+    setError(null);
+
+    await signIn(email, password);
+
+    console.log("[LOGIN] signIn finished");
+  } catch (err: any) {
+    console.log("[LOGIN] error:", err);
+    setError(err.message ?? "Erro ao entrar");
+  } finally {
+    setLoading(false);
+  }
+}
 }
   return (
     <SafeAreaView className="flex-1 bg-[#f2f2f2]" edges={["top"]}>
@@ -69,11 +85,15 @@ export default function LoginScreen() {
 
           <View className="flex-row items-center rounded-xl bg-[#e9e9e9] px-4 py-3">
             <TextInput
-              placeholder="Digite seu email"
-              placeholderTextColor="#b0b0b0"
-              className="flex-1 text-[15px] text-[#3f3f3f]"
-              style={{ fontFamily: "Poppins_400Regular" }}
-            />
+            placeholder="Digite seu email"
+            placeholderTextColor="#b0b0b0"
+            className="flex-1 text-[15px] text-[#3f3f3f]"
+            style={{ fontFamily: "Poppins_400Regular" }}
+            value={email}
+            onChangeText={setEmail}
+            autoCapitalize="none"
+            keyboardType="email-address"
+           />
             <Ionicons name="mail-outline" size={20} color="#9b9b9b" />
           </View>
 
@@ -87,11 +107,13 @@ export default function LoginScreen() {
 
           <View className="flex-row items-center rounded-xl bg-[#e9e9e9] px-4 py-3">
             <TextInput
-              placeholder="Digite sua senha"
-              secureTextEntry
-              placeholderTextColor="#b0b0b0"
-              className="flex-1 text-[15px] text-[#3f3f3f]"
-              style={{ fontFamily: "Poppins_400Regular" }}
+            placeholder="Digite sua senha"
+            secureTextEntry
+            placeholderTextColor="#b0b0b0"
+            className="flex-1 text-[15px] text-[#3f3f3f]"
+            style={{ fontFamily: "Poppins_400Regular" }}
+            value={password}
+            onChangeText={setPassword}
             />
             <Ionicons
               name="lock-closed-outline"
