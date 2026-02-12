@@ -7,6 +7,7 @@ import {
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { AuthProvider, useAuth } from "../contexts/Authcontext";
@@ -42,7 +43,9 @@ function RootLayoutNav() {
 
   if (loading) {
   return (
+    
     <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+      <StatusBar style="light" backgroundColor="#000000" />
       <ActivityIndicator size="large" />
     </View>
   );

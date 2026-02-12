@@ -27,7 +27,7 @@ export function CourtCard({ court }: { court: Court }) {
       </View>
 
       {/* PREÇO */}
-      <TouchableOpacity className="bg-[#0F3B69] px-4 py-2 rounded-xl">
+      <TouchableOpacity className="bg-[#0F3B69] px-4 py-2 rounded-xl mt-20">
         <Text className="text-white font-semibold text-sm">
           R${court.price}
         </Text>
