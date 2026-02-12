@@ -9,32 +9,43 @@ import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function Home() {
   const [courts, setCourts] = useState<Court[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState("");
 
+  async function fetchCourts(searchText: string = "") {
+  setLoading(true);
+
+  let query = supabase
+    .from("courts")
+    .select("*")
+    .order("name", { ascending: true });
+
+  if (searchText.trim() !== "") {
+    query = query.ilike("name", `%${searchText}%`);
+  }
+
+  const { data, error } = await query;
+
+  if (!error) {
+    setCourts(data || []);
+  } else {
+    console.log("Erro ao buscar quadras:", error);
+  }
+
+  setLoading(false);
+}
+
   useEffect(() => {
-    fetchCourts();
+    fetchCourts("");
   }, []);
 
-  async function fetchCourts() {
-    const { data, error } = await supabase
-      .from("courts")
-      .select("*");
+  useEffect(() => {
+  const timeout = setTimeout(() => {
+    fetchCourts(search);
+  }, 500); // espera 500ms
 
-    console.log("DATA:", data);
-    console.log("ERROR:", error);
-
-    if (!error) setCourts(data || []);
-    setLoading(false);
-  }
-
-  if (loading) {
-    return (
-      <SafeAreaView className="flex-1 items-center justify-center">
-        <ActivityIndicator size="large" />
-      </SafeAreaView>
-    );
-  }
+  return () => clearTimeout(timeout);
+}, [search]);
 
   return (
   <SafeAreaView className="flex-1 bg-white">
@@ -53,16 +64,25 @@ export default function Home() {
     />
 
     <FlatList
-      data={courts}
-      keyExtractor={(item) => item.id.toString()}
-      contentContainerStyle={{
-        paddingHorizontal: 24,
-        paddingTop: 10,
-        paddingBottom: 140,
-      }}
-      showsVerticalScrollIndicator={false}
-      renderItem={({ item }) => <CourtCard court={item} />}
-    />
+  data={courts}
+  keyExtractor={(item) => item.id.toString()}
+  contentContainerStyle={{
+    paddingHorizontal: 24,
+    paddingTop: 10,
+    paddingBottom: 140,
+  }}
+  showsVerticalScrollIndicator={false}
+  ListEmptyComponent={
+    loading ? (
+      <ActivityIndicator size="large" style={{ marginTop: 40 }} />
+    ) : (
+      <Text className="text-center mt-10 text-zinc-400">
+        Nenhuma quadra encontrada
+      </Text>
+    )
+  }
+  renderItem={({ item }) => <CourtCard court={item} />}
+/>
     
   </SafeAreaView>
 )}
