@@ -8,10 +8,11 @@ interface TimeSlotsProps {
 export function TimeSlots({ onSelectTime }: TimeSlotsProps) {
   return (
     <View className="mt-8">
-      
-      <Text className="text-lg font-semibold">
-        Que horas vamos jogar hoje?
-      </Text>
+
+      <Text className="text-lg font-semibold border-t py-4 border-zinc-200 ">
+          Que horas{"\n"}
+          vamos <Text className="text-[#0F3B69]">jogar hoje?</Text>
+        </Text>
 
       <TimeSection
         title="Manhã"

@@ -16,7 +16,7 @@ export function SportFilter({
       horizontal
       showsHorizontalScrollIndicator={false}
       className="mt-6"
-      contentContainerStyle={{ paddingHorizontal: 24 }}
+      contentContainerStyle={{ paddingHorizontal: 2 }}
     >
       {sports.map((sport) => {
         const isSelected = sport === selectedSport;
@@ -27,7 +27,7 @@ export function SportFilter({
             onPress={() => onSelect(sport)}
             activeOpacity={0.8}
             className={`mr-4 px-6 py-2 rounded-full ${
-              isSelected ? "bg-[#0F3B69]" : "bg-zinc-100"
+              isSelected ? "bg-[#0F3B69]" : "bg-[#fafafa] border-[1px] border-zinc-200"
             }`}
           >
             <Text
