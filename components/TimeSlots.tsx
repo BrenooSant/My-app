@@ -3,9 +3,11 @@ import { TimeSection } from "./TimeSection";
 
 interface TimeSlotsProps {
   onSelectTime?: (time: string) => void;
+  
 }
 
 export function TimeSlots({ onSelectTime }: TimeSlotsProps) {
+  
   return (
     <View className="mt-8">
 
@@ -15,9 +17,11 @@ export function TimeSlots({ onSelectTime }: TimeSlotsProps) {
         </Text>
 
       <TimeSection
+      
         title="Manhã"
         times={["07:00","08:00", "09:00", "10:00", "11:00"]}
         onSelect={onSelectTime}
+        
       />
 
       <TimeSection

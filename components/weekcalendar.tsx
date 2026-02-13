@@ -42,7 +42,9 @@ export function WeekCalendar({ onSelect }: WeekCalendarProps) {
 
   setDays(week);
 
-  // mês baseado no primeiro dia
+  // 👇 NOVO: já define o primeiro dia como selecionado
+  onSelect?.(week[0].fullDate);
+
   const monthLabel = week[0].fullDate.toLocaleDateString("pt-BR", {
     month: "long",
     year: "numeric",
