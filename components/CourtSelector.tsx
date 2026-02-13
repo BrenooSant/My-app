@@ -1,0 +1,90 @@
+import { SportFilter } from "@/components/SportsFilter";
+import { useState } from "react";
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+
+interface Court {
+  id: string;
+  name: string;
+  image_url: string;
+}
+
+interface CourtSelectorProps {
+  courts: Court[];
+  selectedCourtId?: string;
+  onSelect: (court: Court) => void;
+}
+
+const SPORT_OPTIONS = ["Vôlei", "Beach Tennis", "Fut-vôlei"];
+
+
+export function CourtSelector({
+  
+  
+  courts,
+  selectedCourtId,
+  onSelect,
+}: CourtSelectorProps)
+ {
+  const [selectedSport, setSelectedSport] = useState<string>("");
+  return (
+    <View className="mt-8">
+
+      {/* TÍTULO */}
+      <View className="px-2">
+        <Text className="text-2xl font-bold text-black">
+          Onde{"\n"}
+          vamos <Text className="text-[#0F3B69]">jogar?</Text>
+        </Text>
+
+        <Text className="text-zinc-400 mt-1">
+          Selecione sua quadra e seu esporte
+        </Text>
+
+      <SportFilter
+        sports={SPORT_OPTIONS}
+        selectedSport={selectedSport}
+        onSelect={(sport) => setSelectedSport(sport)}
+      />
+      </View>
+
+      {/* LISTA DE QUADRAS */}
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        className="mt-6"
+        contentContainerStyle={{ paddingHorizontal: 24 }}
+      >
+        {courts.map((court) => {
+          const isSelected = court.id === selectedCourtId;
+
+          return (
+            <TouchableOpacity
+              key={court.id}
+              onPress={() => onSelect(court)}
+              activeOpacity={0.8}
+              className="mr-4 items-center"
+            >
+              {/* IMAGEM */}
+              <View
+                className={`rounded-2xl overflow-hidden ${
+                  isSelected ? "border-4 border-[#0F3B69]" : ""
+                }`}
+              >
+                <Image
+                  source={{ uri: court.image_url }}
+                  className="w-56 h-56"
+                  resizeMode="cover"
+                />
+              </View>
+
+              {/* NOME */}
+              <Text className="mt-3 text-xl font-medium text-black">
+                {court.name}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </ScrollView>
+    </View>
+  );
+}

@@ -59,7 +59,7 @@ export function WeekCalendar({ onSelect }: WeekCalendarProps) {
   }
 
   return (
-    <View className="mt-6">
+    <View className="mt-8">
       
       {/* DIAS DA SEMANA */}
       <View className="flex-row">
@@ -103,7 +103,7 @@ export function WeekCalendar({ onSelect }: WeekCalendarProps) {
         </View>
 
         <View className="mt-4 w-full">
-        <Text className="text-right text-zinc-500 font-semibold mr-2">
+        <Text className="text-right text-zinc-500 font-semibold mr-2 flex-row items-center py-2 border-b border-zinc-200">
             {currentMonthLabel}
         </Text>
         </View>

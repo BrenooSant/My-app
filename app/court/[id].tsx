@@ -1,3 +1,4 @@
+import { CourtSelector } from "@/components/CourtSelector";
 import { TimeSlots } from "@/components/TimeSlots";
 import { WeekCalendar } from "@/components/weekcalendar";
 import { supabase } from "@/lib/supabase";
@@ -11,6 +12,8 @@ export default function CourtDetails() {
   const { id } = useLocalSearchParams();
   const [court, setCourt] = useState<Court | null>(null);
   const [loading, setLoading] = useState(true);
+  const [selectedCourt, setSelectedCourt] = useState<any>(null);
+  const [units, setUnits] = useState<any[]>([]);
 
   function openLocation() {
   if (!court?.location) return;
@@ -34,9 +37,25 @@ export default function CourtDetails() {
     setLoading(false);
   }
 
+  async function fetchUnits() {
+  if (!id) return;
+
+  const { data, error } = await supabase
+    .from("court_units")
+    .select("*")
+    .eq("court_id", id);
+
+  if (!error && data) {
+    setUnits(data);
+  }
+}
+
   useEffect(() => {
-    fetchCourt();
-  }, []);
+  if (!id) return;
+
+  fetchCourt();
+  fetchUnits();
+}, [id]);
 
   if (loading) {
     return (
@@ -102,32 +121,14 @@ export default function CourtDetails() {
                     console.log("Data selecionada:", date);
                  }}
               />
-
-          {/* ESPORTES */}
-          <View className="mt-6 flex-row">
-            {["vôlei", "Beach tennis", "Fut-vôlei"].map(
-              (sport, index) => (
-                <View
-                  key={index}
-                  className={`mr-3 px-4 py-2 rounded-full ${
-                    index === 0
-                      ? "bg-[#0F3B69]"
-                      : "bg-zinc-100"
-                  }`}
-                >
-                  <Text
-                    className={`text-sm ${
-                      index === 0
-                        ? "text-white"
-                        : "text-black"
-                    }`}
-                  >
-                    {sport}
-                  </Text>
-                </View>
-              )
-            )}
-          </View>
+          <CourtSelector
+          courts={units} // vem do banco
+          selectedCourtId={selectedCourt?.id}
+          onSelect={(court) => {
+            setSelectedCourt(court);
+          }}
+        />
+        
 
         <TimeSlots
         onSelectTime={(time) => {console.log("Horário selecionado:", time);}}
