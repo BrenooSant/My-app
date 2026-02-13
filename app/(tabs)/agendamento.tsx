@@ -1,14 +1,83 @@
-import { Ionicons } from "@expo/vector-icons";
-import React from "react";
-import { SafeAreaView, Text, TouchableOpacity, View } from "react-native";
+import { FilterOption } from "@/components/BookingFilter";
+import { supabase } from "@/lib/supabase";
+import React, { useEffect, useState } from "react";
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  SafeAreaView,
+  Text,
+  View
+} from "react-native";
+
+interface Booking {
+  id: string;
+  booking_date: string;
+  booking_time: string;
+  court_units: {
+    name: string;
+    price: number;
+    image_url: string;
+    courts: {
+      name: string;
+    };
+  };
+}
 
 export default function Agendamento() {
-  return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F2] px-6">
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [filter, setFilter] = useState<FilterOption>("today");
 
+  async function fetchBookings() {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    const { data, error } = await supabase
+      .from("bookings")
+      .select(`
+        id,
+        booking_date,
+        booking_time,
+        court_units (
+          name,
+          price,
+          image_url,
+          courts (
+            name
+          )
+        )
+      `)
+      .eq("user_id", user.id)
+      .order("booking_date", { ascending: true });
+
+    if (!error && data) {
+      setBookings(data as unknown as Booking[]);
+    }
+
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    fetchBookings();
+  }, []);
+
+  if (loading) {
+    return (
+      <SafeAreaView className="flex-1 items-center justify-center">
+        <ActivityIndicator size="large" />
+      </SafeAreaView>
+    );
+  }
+
+  return (
+    <SafeAreaView className="flex-1 bg-[#F2F2F2] px-2">
+
+      {/* HEADER */}
       <View className="mt-10 flex-row items-start justify-between">
-        
-        {/* Title */}
         <Text className="text-[22px] font-semibold text-zinc-900 leading-[38px] ml-4 mt-2">
           Seus{"\n"}
           <Text className="bg-[#1E3A5F] text-white px-2 py-1 rounded-md">
@@ -16,15 +85,55 @@ export default function Agendamento() {
           </Text>
         </Text>
 
-        {/* Button */}
-        <TouchableOpacity className="flex-row items-center bg-[#1E3A5F] px-4 py-2 rounded-full mt-14 mr-8">
-          <Text className="text-white text-sm font-medium mr-1">
-            Hoje
-          </Text>
-          <Ionicons name="chevron-down" size={16} color="white" />
-        </TouchableOpacity>
-
+        {/* FILTRO
+        <BookingFilter
+        value={filter}
+        onChange={(value) => setFilter(value)}
+        /> */}
+        
       </View>
+
+      {/* LISTA */}
+      <FlatList
+        data={bookings}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ paddingTop: 20 }}
+        renderItem={({ item }) => (
+  <View className="bg-white rounded-2xl mb-3 mx-5 shadow-sm flex-row h-32 overflow-hidden">
+    
+    {/* CONTEÚDO ESQUERDA */}
+    <View className="flex-1 p-4 justify-center">
+      <Text className="text-lg font-bold">
+        {item.court_units.courts.name}
+      </Text>
+
+      <Text className="text-zinc-600 mt-1">
+        Quadra: {item.court_units.name}
+      </Text>
+
+      <Text className="text-zinc-600">
+        Data: {new Date(item.booking_date).toLocaleDateString("pt-BR")}
+      </Text>
+
+      <Text className="text-zinc-600">
+        Horário: {item.booking_time.slice(0, 5)}
+      </Text>
+
+      <Text className="text-[#1E3A5F] font-bold mt-2">
+        R$ {item.court_units.price}
+      </Text>
+    </View>
+
+    {/* IMAGEM DIREITA */}
+    <Image
+      source={{ uri: item.court_units.image_url }}
+      className="w-32 h-full"
+      resizeMode="cover"
+    />
+    
+  </View>
+)}
+      />
     </SafeAreaView>
   );
 }
