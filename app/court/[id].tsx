@@ -1,4 +1,5 @@
 import { BookingConfirmationModal } from "@/components/BookingConfirmationModal";
+import { BookingSuccessModal } from "@/components/BookingSuccessModal";
 import { CourtSelector } from "@/components/CourtSelector";
 import { TimeSlots } from "@/components/TimeSlots";
 import { WeekCalendar } from "@/components/weekcalendar";
@@ -28,6 +29,7 @@ export default function CourtDetails() {
  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [selectedSport, setSelectedSport] = useState<string>("");
+  const [isSuccessVisible, setIsSuccessVisible] = useState(false);
 
   const [isModalVisible, setIsModalVisible] = useState(false);
 
@@ -100,6 +102,7 @@ export default function CourtDetails() {
   }
 
   setIsModalVisible(false);
+  setIsSuccessVisible(true);
 }
 
   // ===============================
@@ -213,6 +216,13 @@ export default function CourtDetails() {
       time={selectedTime || ""}
       price={selectedCourt?.price || 0}
     />
+    <BookingSuccessModal
+  visible={isSuccessVisible}
+  onClose={() => {
+    setIsSuccessVisible(false);
+    router.push("/agendamento"); // opcional
+  }}
+/>
     </View>
   );
 }

@@ -42,7 +42,8 @@ export default function Home() {
   useEffect(() => {
   const timeout = setTimeout(() => {
     fetchCourts(search);
-  }, 500); // espera 500ms
+  }, 500); 
+  
 
   return () => clearTimeout(timeout);
 }, [search]);

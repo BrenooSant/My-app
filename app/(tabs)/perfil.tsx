@@ -155,18 +155,18 @@ export default function Perfil() {
 
     {/* Pencil */}
     <TouchableOpacity
-      onPress={() => setIsEditing(!isEditing)}
-      className="bg-white p-3 rounded-full"
-    >
-      <Pencil size={22} color="#0F3B69" />
-    </TouchableOpacity>
-
-    {/* Settings */}
-    <TouchableOpacity
-      onPress={() => console.log("Settings")}
+      onPress={() => router.push("/Settings")}
       className="bg-white p-3 rounded-full"
     >
       <Settings size={22} color="#0F3B69" />
+    </TouchableOpacity>
+
+    <TouchableOpacity
+      onPress={() => setIsEditing(!isEditing)}
+      className="bg-white p-3 rounded-full"
+      
+    >
+      <Pencil size={22} color="#0F3B69" />
     </TouchableOpacity>
 
   </View>

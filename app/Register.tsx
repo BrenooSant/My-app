@@ -60,9 +60,9 @@ export default function RegisterScreen() {
             return;
         }
 
-        // 3. Sucesso
+        // 3. Sucessobren123456789
         setLoading(false);
-        router.replace("/LoginScreen");
+        router.replace("./home");
     }
     return (
         <SafeAreaView className="flex-1 bg-white" edges={["top"]}>
