@@ -50,15 +50,13 @@ export default function Home() {
   return (
   <SafeAreaView className="flex-1 bg-gray-100">
     
-    <View className="mt-6 px-4 ml-3">
-      <Text className="text-[18px] font-semibold text-zinc-900 leading-[44px] mt-2">
-        Eai bora{"\n"}
-         <View className="bg-[#1E3A5F] px-2 py-3 rounded-md">
-          <Text className="text-white text-[18px] font-semibold">
-            marcar o play de hoje?
-          </Text>
-         </View>
-      </Text>
+    <View className="mt-6 px-4 ml-2">
+      <Text className="text-[22px] font-semibold text-zinc-900 leading-[38px] ml-1 mt-2">
+                Eai bora{"\n"}
+                <Text className="bg-[#1E3A5F] text-white w-12 h-12rounded-md">
+                  marcar o play de hoje?
+                </Text>
+              </Text>
     </View>
     <SearchInput
       value={search}
@@ -70,7 +68,7 @@ export default function Home() {
   keyExtractor={(item) => item.id.toString()}
   contentContainerStyle={{
     paddingHorizontal: 24,
-    paddingTop: 10,
+    paddingTop: 4,
     paddingBottom: 140,
   }}
   showsVerticalScrollIndicator={false}

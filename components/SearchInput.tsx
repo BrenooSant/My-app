@@ -14,7 +14,7 @@ export function SearchInput({
   placeholder = "Digite qual quadra você procura",
 }: SearchInputProps) {
   return (
-    <View className="w-full px-6 mt-4">
+    <View className="w-full px-6 mt-8">
       <View className="flex-row items-center bg-white rounded-full border border-zinc-200 px-4 py-3 shadow-sm">
         
         <TextInput
