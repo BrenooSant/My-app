@@ -1,5 +1,4 @@
 import { SportFilter } from "@/components/SportsFilter";
-import { useState } from "react";
 import {
   Image,
   ScrollView,
@@ -19,6 +18,9 @@ interface CourtSelectorProps {
   courts: Court[];
   selectedCourtId?: string;
   onSelect: (court: Court) => void;
+
+  selectedSport: string;              // 👈 ADICIONE
+  onSelectSport: (sport: string) => void; // 👈 ADICIONE
 }
 
 const SPORT_OPTIONS = ["Vôlei", "Beach Tennis", "Futvôlei"];
@@ -27,9 +29,9 @@ export function CourtSelector({
   courts,
   selectedCourtId,
   onSelect,
+  selectedSport,
+  onSelectSport,
 }: CourtSelectorProps) {
-  const [selectedSport, setSelectedSport] =
-    useState<string>("Vôlei");
 
   // 🔥 Filtro funcionando corretamente
   const filteredCourts = courts.filter((court) =>
@@ -51,13 +53,11 @@ export function CourtSelector({
         </Text>
 
         <SportFilter
-          sports={SPORT_OPTIONS}
-          selectedSport={selectedSport}
-          onSelect={(sport) => {
-            setSelectedSport(sport);
-          }}
+        sports={SPORT_OPTIONS}
+        selectedSport={selectedSport}
+        onSelect={onSelectSport}
         />
-      </View>
+        </View>
 
       {/* LISTA DE QUADRAS FILTRADAS */}
       <ScrollView

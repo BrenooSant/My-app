@@ -27,6 +27,7 @@ export default function CourtDetails() {
   const [selectedCourt, setSelectedCourt] = useState<any>(null);
  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
+  const [selectedSport, setSelectedSport] = useState<string>("");
 
   const [isModalVisible, setIsModalVisible] = useState(false);
 
@@ -176,9 +177,11 @@ export default function CourtDetails() {
 
           {/* COURTS */}
           <CourtSelector
-            courts={units}
-            selectedCourtId={selectedCourt?.id}
-            onSelect={setSelectedCourt}
+          courts={units}
+          selectedCourtId={selectedCourt?.id}
+          onSelect={setSelectedCourt}
+          selectedSport={selectedSport}
+          onSelectSport={setSelectedSport}
           />
 
           {/* TIME SLOTS */}
@@ -194,14 +197,14 @@ export default function CourtDetails() {
           />
         </View>
       </ScrollView>
-
+           
          <BookingConfirmationModal
       visible={isModalVisible}
       onClose={() => setIsModalVisible(false)}
       onConfirm={handleCreateBooking}
       courtName={court.name}
       unitName={selectedCourt?.name}
-      sport=""
+      sport={selectedSport}
       date={
         selectedDate
           ? selectedDate.toLocaleDateString("pt-BR")

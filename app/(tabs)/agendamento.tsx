@@ -77,10 +77,10 @@ export default function Agendamento() {
     <SafeAreaView className="flex-1 bg-[#F2F2F2] px-2">
 
       {/* HEADER */}
-      <View className="mt-10 flex-row items-start justify-between">
+      <View className="mt-6 flex-row items-start justify-between ml-2">
         <Text className="text-[22px] font-semibold text-zinc-900 leading-[38px] ml-4 mt-2">
           Seus{"\n"}
-          <Text className="bg-[#1E3A5F] text-white px-2 py-1 rounded-md">
+          <Text className="bg-[#1E3A5F] text-white w-12 h-12rounded-md">
             agendamentos
           </Text>
         </Text>
@@ -99,7 +99,7 @@ export default function Agendamento() {
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ paddingTop: 20 }}
         renderItem={({ item }) => (
-  <View className="bg-white rounded-2xl mb-3 mx-5 shadow-sm flex-row h-32 overflow-hidden">
+  <View className="bg-white rounded-2xl mb-3 mx-5 shadow-sm flex-row h-44 overflow-hidden">
     
     {/* CONTEÚDO ESQUERDA */}
     <View className="flex-1 p-4 justify-center">

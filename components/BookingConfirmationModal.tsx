@@ -7,7 +7,7 @@ interface BookingConfirmationModalProps {
 
   courtName: string;
   unitName: string;
-  sport: string;
+  sport: string | string[];
   date: string;
   time: string;
   price: number;
@@ -48,7 +48,7 @@ export function BookingConfirmationModal({
             </Text>
 
             <Text className="text-gray-600">
-              Esporte: {sport}
+            Esporte: {Array.isArray(sport) ? sport.join(", ") : sport}
             </Text>
 
             <Text className="text-gray-600">

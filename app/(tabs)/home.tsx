@@ -50,10 +50,10 @@ export default function Home() {
   return (
   <SafeAreaView className="flex-1 bg-white">
     
-    <View className="mt-10 px-4">
-      <Text className="text-[16px] font-semibold text-zinc-900 leading-[38px] mt-2">
+    <View className="mt-6 px-4 ml-3">
+      <Text className="text-[18px] font-semibold text-zinc-900 leading-[44px] mt-2">
         Eai bora{"\n"}
-        <Text className="bg-[#1E3A5F] text-white px-2 py-1 rounded-md">
+        <Text className="bg-[#1E3A5F] text-white w-12 h-12 rounded-md">
           marcar o play de hoje ?
         </Text>
       </Text>

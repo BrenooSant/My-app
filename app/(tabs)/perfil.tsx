@@ -147,33 +147,37 @@ export default function Perfil() {
 
   return (
     <View className="flex-1 bg-gray-100">
-      {/* Header */}
-      <View className="h-44 bg-blue-900" />
 
-      {/* Avatar */}
-      <View className="absolute top-24 left-0 right-0 items-center">
-        <View className="w-32 h-32 rounded-full bg-white items-center justify-center shadow-xl">
-          <Image
-            source={require("../../assets/images/fut.png")}
-            className="w-24 h-24"
-            resizeMode="contain"
-          />
-        </View>
-        <TouchableOpacity className="mt-3">
-          <Text className="text-gray-600 text-sm">Trocar imagem</Text>
-        </TouchableOpacity>
-      </View>
+  {/* Header */}
+  <View className="h-56 bg-blue-900 rounded-b-[40px] relative">
+    {!isEditing && (
+      <TouchableOpacity
+        onPress={() => setIsEditing(true)}
+        className="absolute top-24 right-8 bg-blue-800 p-2 rounded-full"
+      >
+        <Pencil size={18} color="#fff" />
+      </TouchableOpacity>
+    )}
+  </View>
 
-      <ScrollView contentContainerStyle={{ paddingTop: 100 }} className="px-6">
-        {!isEditing && (
-          <TouchableOpacity
-            onPress={() => setIsEditing(true)}
-            className="self-end bg-blue-900 p-2 rounded-full mb-6"
-          >
-            <Pencil size={18} color="#fff" />
-          </TouchableOpacity>
-        )}
+  {/* Avatar */}
+  <View className="absolute top-40 left-0 right-0 items-center">
+    <View className="w-32 h-32 rounded-full bg-white items-center justify-center shadow-xl">
+      <Image
+        source={require("../../assets/images/fut.png")}
+        className="w-24 h-24"
+        resizeMode="contain"
+      />
+    </View>
+    <TouchableOpacity className="mt-3">
+      <Text className="text-gray-600 text-sm">Trocar imagem</Text>
+    </TouchableOpacity>
+  </View>
 
+  <ScrollView
+    contentContainerStyle={{ paddingTop: 80 }}
+    className="px-6"
+  >
         {/* Nome */}
         <Text className="text-sm font-semibold mb-2">Nome</Text>
         <TextInput
