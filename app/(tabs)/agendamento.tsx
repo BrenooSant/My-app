@@ -76,7 +76,7 @@ export default function Agendamento() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F2F2F2] px-2">
+    <SafeAreaView className="flex-1 bg-gray-100 px-2">
 
       {/* HEADER */}
       <View className="mt-6 flex-row items-start justify-between ml-2">

@@ -33,7 +33,7 @@ export function CourtCard({ court }: { court: Court }) {
         </Text>
       </View>
 
-      <View className="bg-[#0F3B69] px-4 py-2 rounded-xl">
+      <View className="bg-[#0F3B69] px-4 py-2 rounded-xl mt-16">
         <Text className="text-white font-semibold text-sm">
           R${court.price}
         </Text>
