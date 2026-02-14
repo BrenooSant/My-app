@@ -18,6 +18,7 @@ interface Booking {
     name: string;
     price: number;
     image_url: string;
+    sports: string[]; // ← ADICIONE ESTA LINHA
     courts: {
       name: string;
     };
@@ -46,6 +47,7 @@ export default function Agendamento() {
           name,
           price,
           image_url,
+          sports,
           courts (
             name
           )
@@ -113,6 +115,9 @@ export default function Agendamento() {
 
       <Text className="text-zinc-600">
         Data: {new Date(item.booking_date).toLocaleDateString("pt-BR")}
+      </Text>
+      <Text className="text-zinc-600">
+        Esporte: {item.court_units.sports[0] || "Não informado"}
       </Text>
 
       <Text className="text-zinc-600">

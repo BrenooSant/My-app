@@ -1,6 +1,6 @@
 import { supabase } from "@/lib/supabase";
 import { router } from "expo-router";
-import { Pencil } from "lucide-react-native";
+import { Pencil, Settings } from "lucide-react-native";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -149,17 +149,31 @@ export default function Perfil() {
     <View className="flex-1 bg-gray-100">
 
   {/* Header */}
-  <View className="h-56 bg-blue-900 rounded-b-[40px] relative">
-    {!isEditing && (
-      <TouchableOpacity
-        onPress={() => setIsEditing(true)}
-        className="absolute top-24 right-8 bg-blue-800 p-2 rounded-full"
-      >
-        <Pencil size={18} color="#fff" />
-      </TouchableOpacity>
-    )}
+<View className="h-56 bg-blue-900 rounded-b-[40px] relative">
+
+  <View className="absolute top-20 right-8 items-center gap-3">
+
+    {/* Pencil */}
+    <TouchableOpacity
+      onPress={() => setIsEditing(!isEditing)}
+      className="bg-white p-3 rounded-full"
+    >
+      <Pencil size={22} color="#0F3B69" />
+    </TouchableOpacity>
+
+    {/* Settings */}
+    <TouchableOpacity
+      onPress={() => console.log("Settings")}
+      className="bg-white p-3 rounded-full"
+    >
+      <Settings size={22} color="#0F3B69" />
+    </TouchableOpacity>
+
   </View>
 
+</View>
+
+  
   {/* Avatar */}
   <View className="absolute top-40 left-0 right-0 items-center">
     <View className="w-32 h-32 rounded-full bg-white items-center justify-center shadow-xl">
@@ -175,7 +189,7 @@ export default function Perfil() {
   </View>
 
   <ScrollView
-    contentContainerStyle={{ paddingTop: 80 }}
+    contentContainerStyle={{ paddingTop: 140 }}
     className="px-6"
   >
         {/* Nome */}
