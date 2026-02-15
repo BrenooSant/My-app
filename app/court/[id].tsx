@@ -24,9 +24,10 @@ export default function CourtDetails() {
   const [court, setCourt] = useState<Court | null>(null);
   const [units, setUnits] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [bookedTimes, setBookedTimes] = useState<string[]>([]);
 
   const [selectedCourt, setSelectedCourt] = useState<any>(null);
- const [selectedDate, setSelectedDate] = useState<Date | null>(null);
+  const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [selectedTime, setSelectedTime] = useState<string | null>(null);
   const [selectedSport, setSelectedSport] = useState<string>("");
   const [isSuccessVisible, setIsSuccessVisible] = useState(false);
@@ -105,9 +106,30 @@ export default function CourtDetails() {
   setIsSuccessVisible(true);
 }
 
+async function fetchBookedTimes() {
+  if (!selectedCourt || !selectedDate) return;
+
+  const formattedDate = selectedDate.toISOString().split("T")[0];
+
+  const { data, error } = await supabase
+    .from("bookings")
+    .select("booking_time")
+    .eq("court_unit_id", selectedCourt.id)
+    .eq("booking_date", formattedDate);
+
+  if (!error && data) {
+    const times = data.map((item) => item.booking_time);
+    setBookedTimes(times);
+  }
+}
+
   // ===============================
   // EFFECTS
   // ===============================
+  useEffect(() => {
+  fetchBookedTimes();
+}, [selectedDate, selectedCourt]);
+
   useEffect(() => {
     if (!id) return;
 
@@ -188,7 +210,8 @@ export default function CourtDetails() {
           />
 
           {/* TIME SLOTS */}
-          <TimeSlots
+         <TimeSlots
+          bookedTimes={bookedTimes}
           onSelectTime={(time) => {
             setSelectedTime(time);
             console.log(selectedDate, selectedCourt, time);
