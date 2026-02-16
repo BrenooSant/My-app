@@ -84,7 +84,8 @@ export default function CourtDetails() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const formattedDate = selectedDate.toISOString().split("T")[0];
+  const formattedDate = selectedDate
+  .toLocaleDateString("sv-SE"); 
 
   const { error } = await supabase.from("bookings").insert({
     court_unit_id: selectedCourt.id,
@@ -118,7 +119,12 @@ async function fetchBookedTimes() {
     .eq("booking_date", formattedDate);
 
   if (!error && data) {
-    const times = data.map((item) => item.booking_time);
+    const times = data.map((item) =>
+      item.booking_time.slice(0, 5) // 👈 CORREÇÃO AQUI
+    );
+
+    console.log("Horários reservados formatados:", times);
+
     setBookedTimes(times);
   }
 }
@@ -137,6 +143,37 @@ async function fetchBookedTimes() {
     fetchUnits();
   }, [id]);
 
+  useEffect(() => {
+  if (!selectedCourt || !selectedDate) return;
+
+  const channel = supabase
+    .channel("bookings-changes")
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "bookings",
+      },
+      (payload) => {
+        const newBooking = payload.new;
+
+        const formattedDate = selectedDate.toLocaleDateString("sv-SE");
+
+        if (
+          newBooking.court_unit_id === selectedCourt.id &&
+          newBooking.booking_date === formattedDate
+        ) {
+          setBookedTimes((prev) => [...prev, newBooking.booking_time]);
+        }
+      }
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}, [selectedCourt, selectedDate]);
   // ===============================
   // LOADING
   // ===============================
