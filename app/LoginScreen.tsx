@@ -34,13 +34,6 @@ export default function LoginScreen() {
 
         {/* Logo */}
         <View className="mt-16 flex-row items-center justify-center gap-2">
-          <Ionicons name="logo-octocat" size={32} color="#1e40ff" />
-          <Text
-            className="text-[22px] text-[#111]"
-            style={{ fontFamily: "Poppins_700Bold" }}
-          >
-            Brand
-          </Text>
         </View>
 
         {/* Header */}

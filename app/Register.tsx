@@ -82,7 +82,7 @@ export default function RegisterScreen() {
                         className="text-[22px] text-[#111]"
                         style={{ fontFamily: "Poppins_600SemiBold" }}
                     >
-                        Brand
+                        Jogaê
                     </Text>
                 </View>
 
